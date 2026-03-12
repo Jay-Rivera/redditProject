@@ -3,17 +3,18 @@ import Card from "../components/Card";
 
 function RedditPosts(props) {
   const { data } = props;
-  console.log(data);
+
+  if (!data || data.length === 0) {
+    return <p>Loading posts...</p>;
+  }
 
   return (
     <>
       <div>RedditPosts</div>
-      <div className="grid">
-        {/* NEED TO FIX THIS. THIS IS CAUSING AN ERROR THAT AND THE DATA IS NOT LOADING. */}
-
-        {/* {data.map((card) => (
+      <div className="grid-container">
+        {data?.map((card) => (
           <Card key={card.id} cardData={card} />
-        ))} */}
+        ))}
       </div>
     </>
   );

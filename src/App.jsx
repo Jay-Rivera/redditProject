@@ -23,7 +23,14 @@ function App() {
         throw new Error(`HTTP error! status:${response.status}`);
       }
       const result = await response.json();
-      const postData = result.data.children;
+      const postData = result.data.children
+        .map((child) => child.data)
+        .filter((post) => {
+          // Prioritize posts with images
+          return (
+            post.post_hint === "image" || post.thumbnail?.startsWith("http")
+          );
+        });
       setData(postData);
       setError(null);
     } catch (err) {

@@ -4,3 +4,42 @@ nav {
   align-items: center;
   justify-content: space-between;
 }
+
+/* Grid Section */
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1rem;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.gridPost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid black;
+  padding: 20px;
+}
+
+/* sm breakpoint (640px) */
+@media (min-width: 640px) {
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* lg breakpoint (1024px) */
+@media (min-width: 1024px) {
+  .grid-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* xl breakpoint (1280px) */
+@media (min-width: 1280px) {
+  .grid-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
